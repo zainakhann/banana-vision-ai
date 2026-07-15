@@ -75,7 +75,7 @@ def validate(model, loader, criterion, device):
 num_epochs = 5
 
 for epoch in range(num_epochs):
-    start = time.time()
+    start = time.time()      
     
     train_loss, train_acc = train_one_epoch(model, train_loader, criterion, optimizer, device)
     val_loss, val_acc = validate(model, val_loader, criterion, device)
@@ -86,3 +86,9 @@ for epoch in range(num_epochs):
           f"Train Loss: {train_loss:.4f} Acc: {train_acc:.4f} | "
           f"Val Loss: {val_loss:.4f} Acc: {val_acc:.4f} | "
           f"Time: {duration:.1f}s")
+
+
+import os
+os.makedirs("models", exist_ok=True)
+torch.save(model.state_dict(), "models/banana_classifier.pth")
+print("Model saved to models/banana_classifier.pth")
